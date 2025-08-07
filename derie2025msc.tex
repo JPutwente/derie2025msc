@@ -5,7 +5,9 @@
 % See the manual for explanation on use and some LaTeX tips.
 
 % Use one of these two lines for the final version of your report
-%\documentclass[final,UKenglish]{ram-report}
+% \documentclass[final,UKenglish,openany]{ram-report}
+\documentclass[lineno,UKenglish,openany]{ram-report}
+
 % Final version, chapters not neceresarily starting on a right-hand side page
 %\documentclass[final,UKenglish,openany]{ram-report}
 
@@ -13,7 +15,7 @@
 % Left out parameter "draft" to NOT ruin code boxes etc. Still with RRO items and figures etc.
 %\documentclass[lineno,UKenglish]{ram-report}
 % in draft, chapters not neceresarily starting on a right-hand side page
-\documentclass[lineno,UKenglish,openany]{ram-report}
+% \documentclass[lineno,UKenglish,openany]{ram-report}
 
 
 %===========================================================================================================
@@ -21,10 +23,10 @@
 %   At start, this file is empty; However, it does provide an skeleton
 \input{my-settings}
 \input{my-acronyms}
-%----------------------------------------------------------------------------------------------------------
+
 
 % Title and Author
-\settitle{Design and Development of the RELbot Scout Add-on}
+\settitle{Design and Development of the RELbot SCOUT Add-on}
 \setauthor{Jan Pieter de Rie}
 
 
@@ -42,47 +44,49 @@
 \frontmatter
 
 % Use \maketitle or the available PDF when it is released (for student reports)
-\maketitle 
-
+\maketitle
 % Enter the name of the formal RaM title page PDF between the brackets
 % ! This method disables the option of using EPS files in your report.
 % ! If EPS images are required, use LaTeX source instead of the PDF file
 %\includepdf{./path/to/title/page.pdf}
 \cleardoublepage
 
-\include{Summary}
+% \include{Summary}
 % Dutch summary is not obligatory, so not included
 %\include{Samenvatting}
-
-% Preface discouraged
-%\include{Preface}
+% \include{MTP_PP_JP/Frontmatter/Summary}
+% \include{MTP_PP_JP/Frontmatter/Preface}
+% \include{MTP_PP_JP/Frontmatter/Nomenclature}
 
 %In a two-sided printing style, it makes the next page a right-hand
 % (odd-numbered) page, producing a blank page if necessary.
 \cleardoublepage
 
 % Generate the table of contents pages (TOC)
-\tableofcontents
+% \tableofcontents
 
 
 %------------------------------------------------------------------------------------------------------------
 % The main part of the report 
 \mainmatter
 
-\include{derie2025msc/2-Mainmatter/ch1-Introduction}
-\include{derie2025msc/2-Mainmatter/ch2-Background}
-\include{derie2025msc/2-Mainmatter/ch3-Analysis}
-\include{derie2025msc/2-Mainmatter/ch4-Design}
-% \include{derie2025msc/2-Mainmatter/ch5-Results}
-% \include{derie2025msc/2-Mainmatter/ch6-Conclusion}
-% \include{derie2025msc/2-Mainmatter/ch7-Recommendations}
+% \include{MTP_PP_JP/Tempmatter/Outline}
+\include{MTP_PP_JP/Tempmatter/test_plan}
+% \include{MTP_PP_JP/Mainmatter/ch1-Introduction}
+% \include{MTP_PP_JP/Mainmatter/ch2-Background}
+% \include{MTP_PP_JP/Mainmatter/ch3-Analysis}
+% \include{MTP_PP_JP/Mainmatter/ch4-Requirements}
+% \include{MTP_PP_JP/Mainmatter/ch5-concept}
+% \include{MTP_PP_JP/Mainmatter/ch6-planning}
 
+
+% the last chapter is always for conclusions and recommendations
+% \include{ch-Conclusion.tex}
 
 % Appendices start here
 \appendix
-% let file name be a descriptive name, and start with app-
-% \include{app-SomeDetails}
-
+% \include{MTP_PP_JP/Backmatter/app1-constraint-why}
+% \include{MTP_PP_JP/Backmatter/app2-softwareAsai}
 
 %------------------------------------------------------------------------------------------------------------
 \backmatter
@@ -91,6 +95,5 @@
 
 \fancyhead[LO]{References}                              % Generate header text bibliography 
 \label{ch:bib}                                          % label to refer to
-\printbibliography[heading=bibintoc,title={References}] % produce the list of references
-
+\printbibliography[heading=bibintoc,title={References}] 
 \end{document}

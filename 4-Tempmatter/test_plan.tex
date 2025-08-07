@@ -1,0 +1,233 @@
+
+
+      
+
+
+
+\chapter{Testing of Requirements}
+
+This section demonstrates that the system fulfills all specified requirements and evaluates key performance metrics relevant to the system under design. The requirements of the project plan are found in \autoref{ch:requirements}.
+
+\section{Heuristics}
+
+For the heuristics evaluation, the goal is to collect as much relevant data as possible. To achieve this, I will run multiple ROS 2 nodes in parallel. As mentioned earlier in the thesis, I have developed three main application modes for the robot:
+
+\begin{itemize}
+    \item \textbf{Idle Mode:} The system is running but not performing any specific tasks.
+    \item \textbf{Mapping Mode:} The Scout Add-on performs SLAM and 3D reconstruction using a LiDAR, with the Nav2 stack enabled. The system uses \texttt{cmd\_vel} to control the host robot.
+    \item \textbf{Ducky Mode:} A RealSense D435i stereo camera mounted on a 2-DOF servo unit uses face detection (Face AI) to track a human face. The system calculates the distance to the detected face and drives toward it.
+\end{itemize}
+
+Additionally, I will test an alternative version of the Scout called the \textbf{Scout Lite}, which uses a Raspberry Pi as the main board instead of a Jetson Orin Nano. In this configuration, only a basic RPLiDAR is used. The aim is to evaluate whether the Jetson is necessary by comparing it with the performance of the Raspberry Pi version using the same heuristics (where applicable).
+
+The following heuristics will be evaluated for both the Scout and Scout Lite (where possible):
+
+\begin{itemize}
+    \item \textbf{Power Consumption:} Measured via a background script recording voltage and current from the VCC net lines.
+    \item \textbf{CPU Load:} Monitored using built-in diagnostic tools specific to the Jetson and Raspberry Pi.
+    \item \textbf{Trip Times (Latency):} Measuring the time from sensor input to \texttt{cmd\_vel} output to identify any latency or potential bottlenecks.
+    \item \textbf{Node Frequency:} Recording the frequency of every active ROS 2 node.
+    \item \textbf{Mode-Specific Heuristics:} All measurements will be taken in Idle Mode, Mapping Mode, and Ducky Mode (Scout only).
+\end{itemize}
+
+Due to hardware and time limitations, the Ducky Mode is unlikely to be operational on the Scout Lite, so comparisons will be limited to Idle and Mapping Modes for that platform.
+
+Furthermore, I will review publicly available performance data from other platforms such as the TurtleBot and iRobot systems. This comparison will help place the Scout (Jetson-based version) into context and evaluate its performance against existing real-world solutions.
+
+Finally, I will assess the network performance between the Scout and the host computer over USB 3.2 to Ethernet. Key metrics include latency and packet loss. If time allows, I will also test performance using a direct Ethernet cable connection to evaluate whether the added modularity of the USB interface has a meaningful impact on data transfer rates.
+
+
+\section{Odometry Performance}
+
+The next set of tests focuses on odometry performance using the Mapping Mode in a large motion capture environment. The testing will take place in the SmartXP room, which measures approximately 10 meters by 10 meters.
+
+I plan to conduct tests using three (possibly four) different setups. The available robots include:
+\begin{itemize}
+    \item \textbf{RELbot:} A simple differential-drive robot.
+    \item \textbf{KUKA YouBot:} An omni-directional robot with an integrated manipulator.
+    \item \textbf{KUKA iDo:} Another advanced platform, to be used if time permits.
+\end{itemize}
+
+Each of these platforms will be tested with different versions of the Scout:
+\begin{itemize}
+    \item RELbot + Scout (Jetson version)
+    \item RELbot + Scout Lite (Raspberry Pi version)
+    \item YouBot + Scout (Jetson version)
+    \item (Optional) KUKA iDo + Scout
+\end{itemize}
+
+The robot will be made to drive along a predefined track within the SmartXP room. To avoid unexpected issues from automated path planning, the robot will be manually controlled during the test (or driven via waypoints, if appropriate). Each configuration will complete the track four times, with the robot logging its position during each run.
+
+This will allow us to evaluate the following:
+\begin{itemize}
+    \item \textbf{Odometry Accuracy:} Measured against the ground truth provided by the motion capture system.
+    \item \textbf{Repeatability:} Comparing repeated runs to assess consistency over time.
+    \item \textbf{Outlier Detection:} Identifying and analyzing any inconsistencies or anomalies in the logged data.
+\end{itemize}
+
+The main objective of this test is to demonstrate the modularity of the Scout platform and its ability to integrate with different robotic hosts. The high-fidelity motion capture data provides a reliable ground truth, enabling quantifiable evaluation of odometry performance.
+
+My hypothesis is that all setups will perform similarly in terms of odometry accuracy, but each robot may exhibit slightly different behavior due to differences in drive systems. In particular, the KUKA YouBot, being an omni-directional platform with no wheel odometry and a large manipulator on its back, may introduce greater variability and blind spots in motion tracking.
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{MTP_PP_JP/images/mocap_names.png}
+    \caption{This figure illustrates three different mobile robots—RELbot, KUKA YouBot, and KUKA iDo—driving the same predefined route within a motion capture (mocap) environment. Each robot's estimated odometry path is shown alongside the ground truth trajectory provided by the mocap system, enabling direct comparison of navigation accuracy and repeatability across platforms. The setup is used to evaluate the integration and modularity of the Scout add-on on various hosts, as well as to assess each robot’s localization performance.}
+    \label{fig:mocap}
+\end{figure}
+
+\section{Requirement Coverage}
+
+\begin{table}[h]
+\caption{}
+\label{tab:my-table}
+\begin{tabular}{llll}
+\hline
+\rowcolor[HTML]{C0C0C0} 
+\multicolumn{1}{|l|}{\cellcolor[HTML]{C0C0C0}\textbf{Req. Area}}      & \multicolumn{1}{l|}{\cellcolor[HTML]{C0C0C0}\textbf{Covered}} & \multicolumn{1}{l|}{\cellcolor[HTML]{C0C0C0}\textbf{Tests}}                    & \multicolumn{1}{l|}{\cellcolor[HTML]{C0C0C0}\textbf{Reasoning}}                                                                                                                                                                                                                                                                                                               \\ \hline
+\rowcolor[HTML]{FFFFFF} 
+Modularity                                                            & Yes                                                           & \begin{tabular}[c]{@{}l@{}}Heuristics\\ Odom Mocap\end{tabular}                & \begin{tabular}[c]{@{}l@{}}The Heuristics section directly evaluates \\ the modularity by testing the Scout \\ on multiple hosts (RELbot, YouBot, \\ optional iDo) and using multiple software \\ configurations. The ability to switch \\ computational platforms (Jetson ↔ Pi) \\ also demonstrates hardware and \\ software modularity.\end{tabular}                       \\\\
+\rowcolor[HTML]{EFEFEF} 
+Compatibility                                                         & Yes                                                           & \begin{tabular}[c]{@{}l@{}}Heuristics\\ Odom Mocap\end{tabular}                & \begin{tabular}[c]{@{}l@{}}Compatibility is tested by running the \\ Scout on different robots and \\ computational platforms, and evaluating \\ performance under those variations. \\ The USB 3.2 and Ethernet testing also \\ aligns with hardware/software \\ interface requirements.\end{tabular}                                                                        \\\\
+\rowcolor[HTML]{FFFFFF} 
+\begin{tabular}[c]{@{}l@{}}User-\\ Friendliness\end{tabular}          & Partially                                                     & User Manual                                                                    & \begin{tabular}[c]{@{}l@{}}There are indirect indications of user-friendly \\ setup (SSH, performance scripts, \\ modular nodes), but no explicit usability or \\ developer workflow tests \\ (e.g., time to deploy a node).\end{tabular}                                                                                                                                     \\\\
+\rowcolor[HTML]{EFEFEF} 
+\begin{tabular}[c]{@{}l@{}}Educational \\ Value\end{tabular}          & Partially                                                     & User Manual                                                                    & \begin{tabular}[c]{@{}l@{}}There will be a manual showing how to \\ implement a software component such \\ as SLAM but this will not be tested with \\ stakeholder.\end{tabular}                                                                                                                                                                                              \\\\
+\rowcolor[HTML]{FFFFFF} 
+\begin{tabular}[c]{@{}l@{}}Demonstrator \\ (Performance)\end{tabular} & Yes                                                           & \begin{tabular}[c]{@{}l@{}}Heuristics\\ Network test\\ Odom Mocap\end{tabular} & \begin{tabular}[c]{@{}l@{}}Performance metrics like power, CPU load, \\ frequency, latency, and odometry \\ accuracy are well covered. Modes like Mapping \\ and Ducky specifically demonstrate advanced \\ robotics capabilities (e.g., SLAM, tracking). \\ Communication and point cloud generation are \\ implied, and network latency \\ testing is planned.\end{tabular}
+\end{tabular}
+\end{table}
+
+\appendix
+
+\chapter{Requirements}
+\label{ch:requirements}
+\rrow{quick intro of chapter}
+
+This chapter focuses on the requirements for the \ac{sud}, derived from the goals and subgoals which include the system and stakeholder needs. The goal is to ensure that the \ac{sud} is modular, compatible, user-friendly, Educational and capable of perfoming robotic techniques. In the first section the requirements will be covered per goal and in the following section the testing of these requirements will be discussed.
+
+Furthermore, some requirements are defined around placeholder values (\emph{value X}) that will be finalised during production, as current knowledge is insufficient to set them precisely.
+
+\rrod{look back at the goals and the susb goals and show for eacj subsystem requirements}
+\rrod{give each sub system a small description what is important to require}
+\rrod{place the requirements in EARS and give moscow prio}
+
+\rrod{should look like: [goal | subsystem | req | Moscow]}
+
+\section{Requirement formulation}
+Requirements for modularity ensure that the \ac{sud} can be easily integrated with various platforms by enabling modular, flexible sensor arrangements and code implementation. The focus is on ease of mechanical and software integration and minimal need for modifications.
+
+\begin{table}[h]
+    \centering
+    \caption{Goal 1 Modularity Subsystem Requirements with MoSCoW Prioritisation}
+    \label{tab:subsystems_moscow}
+    \begin{tabular}{|p{2cm}|p{1.5cm}|p{8.5cm}|c|}
+        \Xhline{1.5pt}
+        \textbf{Subgoal} & \textbf{Req. No.} & \textbf{Requirement} & \textbf{MoSCoW} \\ \Xhline{1.5pt}
+        Mechanical Integration
+        & \textit{1.1.1} & When connecting to a host, the \ac{sud} communication channel \emph{should} be established using only a hardware cable, without additional setup. & S \\ \cline{2-4}
+        & \textit{1.1.2} & Sensors \emph{could} be repositionable without permanent fixation or structural changes. & C \\  \Xhline{1.5pt}
+        Software Integration
+        & \textit{1.2.1} & The system \emph{should} allow users to add or remove correctly configured \ac{ros2} nodes without modifying existing code. & S \\ \cline{2-4}
+        & \textit{1.2.2} & The software \emph{should} provide error handling by displaying clear error messages to the user. & S \\ \cline{2-4}
+        & \textit{1.2.3} & When sensors are added or removed, the position controller \emph{could} adjust dynamically based on available sensors (hot-swappable). & C \\ \cline{2-4}
+        & \textit{1.2.4} & The system \emph{could} auto-detect new sensors and alert the user if the sensor count is incorrect. & C \\ \Xhline{1.5pt}
+    \end{tabular}
+\end{table}
+
+
+To make sure that the \ac{sud} is compatible with the RELbot and if possible with different host platforms. These requirements focus on compatibility, both in terms of hardware (interfaces, power) and software (ROS2, communication protocols).
+
+\begin{table}[H]
+    \centering
+    \caption{Goal 2 Compatibility Subsystem Requirements with MoSCoW Prioritisation}
+    \label{tab:subsystems_moscow_goal2}
+    \begin{tabular}{|p{2cm}|p{1.5cm}|p{8.5cm}|c|}
+        \Xhline{1.5pt}
+        \textbf{Subgoal} & \textbf{Req. No.} & \textbf{Requirement} & \textbf{MoSCoW} \\ \Xhline{1.5pt}
+        Hardware Compatibility
+        & \textit{2.1.1} & The add-on \emph{must} be compatible with the RELbot platform in size and electrical restrictions. & M \\ \cline{2-4}
+        & \textit{2.1.2} & The add-on \emph{could} be compatible with any platform in size and electrical restrictions. & C \\  \Xhline{1.5pt}
+        Software Compatibility
+        & \textit{2.2.1} & The add-on \emph{must} be compatible with the RELbot computational platform running ROS2 with the correct distribution, and with compatible communication hardware. & M \\ \cline{2-4}
+        & \textit{2.2.2} & The add-on \emph{could} be compatible with any computational platform running ROS2 with the correct distribution, and with compatible communication hardware. & C \\ \Xhline{1.5pt}
+    \end{tabular}
+\end{table}
+
+Requirements regarding ease of use, facilitate efficient development by ensuring the system is modular, well-documented, and easy to debug, allowing for faster development and maintenance.
+
+\begin{table}[H]
+    \centering
+    \caption{Goal 3 User-Friendly Use Subsystem Requirements with MoSCoW Prioritisation}
+    \label{tab:subsystems_moscow_goal3}
+    \begin{tabular}{|p{2cm}|p{1.5cm}|p{8.5cm}|c|}
+        \Xhline{1.5pt}
+        \textbf{Subgoal} & \textbf{Req. No.} & \textbf{Requirement} & \textbf{MoSCoW} \\ \Xhline{1.5pt}
+        Ease of Development
+        & \textit{3.1.1} & When software for the \ac{sud} is documented, it \emph{must} follow the Doxygen standard for clarity. & M \\ \cline{2-4}   
+        & \textit{3.1.2} & The \ac{sud} \emph{must} be delivered with an error manual as a reference for error handling and troubleshooting. & M \\ \cline{2-4}     
+        & \textit{3.1.3} & The \ac{sud} \emph{should} be accessible over SSH to allow remote development. & S \\ \cline{2-4}
+        & \textit{3.1.4} & When a user uploads and compiles a \ac{ros2} node, the process \emph{should} require no more than \emph{X} actions. & S \\ \Xhline{1.5pt}
+
+    \end{tabular}
+\end{table}
+
+
+Requirements for high-level use ensure that the \ac{sud} is accessible and usable in educational and research settings, with pre-configured templates that support experimentation and learning for users of varying expertise.
+
+\begin{table}[H]
+    \centering
+    \caption{Goal 4 Eduactional Value Subsystem Requirements with MoSCoW Prioritisation}
+    \label{tab:subsystems_moscow_goal4}
+    \begin{tabular}{|p{2cm}|p{1.5cm}|p{8.5cm}|c|}
+        \Xhline{1.5pt}
+        \textbf{Subgoal} & \textbf{Req. No.} & \textbf{Requirement} & \textbf{MoSCoW} \\ \Xhline{1.5pt}
+        High Level Use
+        & \textit{4.1.1} & The \ac{sud} \emph{must} be delivered with a working template as a reference for error handling and troubleshooting. & M \\ \cline{2-4}
+        & \textit{4.1.2} & The \ac{sud} \emph{should} provide a high-level framework that abstracts low-level sensor interactions, allowing educators to design assignments without requiring detailed knowledge of the software. & S
+
+         \\ \Xhline{1.5pt}
+    \end{tabular}
+\end{table}
+
+Requirements for technical performance ensure the system meets the necessary computational demands, supports advanced robotics capabilities (e.g., SLAM, navigation), facilitates reliable communication, and adheres to performance metrics such as control loop frequency.
+
+\begin{table}[H]
+    \centering
+    \caption{Goal 5 Demonstrator Subsystem Requirements with MoSCoW Prioritisation}
+    \label{tab:subsystems_moscow_goal5}
+    \begin{tabular}{|p{2.1cm}|p{1.4cm}|p{8.5cm}|c|}
+        \Xhline{1.5pt}
+        \textbf{Subgoal} & \textbf{Req. No.} & \textbf{Requirement} & \textbf{MoSCoW} \\ \Xhline{1.5pt}
+        System \newline Performance
+        & \textit{5.1.1} & When the \ac{sud} is powered, it \emph{must} support either 19V (Jetson Orin) or 12V (\ac{rpi}) power sources, either from a standalone supply or the host platform. & M \\ \cline{2-4}
+        & \textit{5.1.2} & When the \ac{sud} operates, the position update send to the host \emph{should} run at a frequency of no less than \emph{X}Hz. & S \\ \cline{2-4}
+        & \textit{5.1.3} & When the \ac{sud} is powered, it \emph{should} initialise without requiring manual setup. & S \\ \Xhline{1.5pt}
+        
+        Computa-tional \newline Platforms
+        & \textit{5.2.1} & The \ac{sud} \emph{must} operate using either NVIDIA Jetson Orin or \ac{rpi}, as designated computational platforms. & M \\ \cline{2-4}
+        & \textit{5.2.2} & The LiDAR sensor and stereo camera used in the \ac{sud} \emph{must} comply with the predetermined hardware specifications provided by the \ac{ram} group. & M \\ \cline{2-4}
+        & \textit{5.2.3} & The \ac{sud} \emph{must} run on Linux (ubuntu 24.04) with \ac{ros2} (distro Jazzy). & M \\ \Xhline{1.5pt}
+        
+        Advanced Robotics Capabilities
+        & \textit{5.3.1} & The \ac{sud} \emph{must} be capable of determining its position based on sensor data. & M \\ \cline{2-4}
+        & \textit{5.3.2} & If the \ac{sud} operates with NVIDIA Jetson Orin, it \emph{must} be capable of performing AI techniques (e.g. \ac{slam}). & M \\ \cline{2-4}
+        & \textit{5.3.3} & The \ac{sud} \emph{must} always be capable of generating a point cloud, regardless of sensor type (e.g., LiDAR or ToF sensor). & M \\ \cline{2-4}
+        & \textit{5.3.4} & When the \ac{sud} demonstrates its capabilities, it \emph{should} perform tasks such as \ac{slam}, odometry, and optimal position estimation. & S \\ \cline{2-4}
+        & \textit{5.3.5} & The \ac{sud} \emph{should} provide optimal estimation of position. & S \\ 
+        \Xhline{1.5pt}
+        
+        Communi-cation
+        & \textit{5.4.1} & The \ac{sud} \emph{must} provide the host with information about its environment and position. & M \\ \cline{2-4}
+        & \textit{5.4.2} & The data sent from the \ac{sud} to the host \emph{could} be standardised to ensure consistent interpretation. & C \\ \cline{2-4}
+        & \textit{5.4.3} & When the \ac{sud} receives sensor data from the host, it \emph{could} use this data in a Kalman filter for position estimation. & C \\ \cline{2-4}
+        & \textit{5.4.4} & When the \ac{sud} is connected to any ROS2-compatible hardware, it \emph{could} establish communication automatically. & C \\ \Xhline{1.5pt}
+    \end{tabular}
+\end{table}
+
+
+As of now, the presence of system performance requirements are lacking. Once the system is further developed, additional embedded performance requirements can be defined, such as communication overhead, latency, and sensor update rates. Currently, there is insufficient development to establish these requirements. While they are not neglected, they cannot yet be specified into requirements. An estimation of desired metrics is provided in \autoref{subsec: test 4 SRT}.
+
+
+
