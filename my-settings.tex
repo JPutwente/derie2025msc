@@ -1,0 +1,90 @@
+% my-settings.tex
+% 
+% Add any settings specific for your report, including hyphenations. At start, this file is empty.
+%
+% Group them logically, and separate parts with 2 empty lines and a %--- line, see below.
+% Note: \includepackage{} can best be put in the part where it is used, so not at the top only.
+
+
+%---------------------------------------------------------------------------------------------------------
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{multirow}
+\usepackage{multicol}
+
+\usepackage{makecell}
+\usepackage[export]{adjustbox}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage[table,xcdraw]{xcolor}
+\geometry{a4paper, margin=1in}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{acro}
+
+
+
+
+%---------------------------------------------------------------------------------------------------------
+% Shorthands, for long terms
+
+
+
+
+
+
+
+%---------------------------------------------------------------------------------------------------------
+% Add wrongly (or unknown) hyphened words here (space separated and - at possible hyphenation positions):
+%\hyphenation{}
+
+
+
+
+
+
+%----------------------------------------------------------------------------------------------------------
+% Options to override some default texts in headers and footers: group name and authors names
+%
+% Delete this block when your are student of RaM and thus you need the strings as specified in the class file.
+% 	Default values are in the class file, so deleting this block can safely be done.
+% 	Default values are repeated here, to have defaults used in case nothing is changed in this block.
+%
+% Override default group name by course name, degree programme, other group
+%   Default is "Robotics and Mechatronics" in footer, left side, odd pages
+%
+% Override default writing authors names in footer (in centre both Odd and Even) by shorthand, or group name
+%   Default is authors names, as specified using the \setauthor{} command, resulting in \docauthor
+%
+%------------------------------------------------------------------------------------------------------
+% Specifiy new texts
+% Group name override. Default is "Robotics and Mechatronics".
+\newcommand\groupOveride{Robotics and Mechatronics}
+% Authors override. In case authors should NOT be overriden, use \docauthor.
+\newcommand\authInFooterOverride{\docauthor}
+%
+%-------------------------------------------------------------------------------------------------------
+% the work. DO NOT EDIT
+%
+%Override Left Odd footer normal pages
+\fancyfoot[LO]{\groupOveride}
+% Override Left Odd footer on page types "plain" (so on chapter-1st pages + frontmatter)
+\fancypagestyle{plain}{%
+    \fancyfoot[LO]{\groupOveride}
+}%
+ 
+% Override authors names (in footer, in centre both Odd and Even) by shorthand, or group name
+% and keep having date of pdf'ing in draft version
+\iffinalversion
+    \fancyfoot[CO,CE]{\authInFooterOverride}
+\else
+	% Add current date, and if datetime package is present, apply a nice formatting
+	\fancyfoot[CO,CE]{\authInFooterOverride, \ifthenelse{\isundefined{\ddmmyyyydate} }{%
+	\today
+	}{ %else
+	% Use day-month-year (numerical) and only make the changes temporary
+	% using {} so the document date type is not influenced!
+	{\def\dateseparator{-}\ddmmyyyydate\today}}%
+	}
+\fi	

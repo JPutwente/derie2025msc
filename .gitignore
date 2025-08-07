@@ -1,0 +1,15 @@
+*.bbl
+*.aux
+*.log
+*.synctex.gz
+*.blg
+*.bcf
+*.run.xml
+*.rro
+*.fls
+*.out
+*.toc
+*.pdf
+*.fdb_latexmk
+*.dvi
+.DS_Store

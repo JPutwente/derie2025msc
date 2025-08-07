@@ -1,0 +1,182 @@
+% chapter summeray
+% rro - explain shor the project the goal, the innovation, the results
+% chapter preface
+% rro - dont know yet
+% chapter acronymse
+% rro - -make a list of all the abbreviations
+% chapter figure list
+% rro - should this be here or at the end
+% chapter table of contents
+% chapter introduction
+% rro - explain the core of the project
+%     problem - no educational platform for ASAI related courses which is compatible with current setup up RELbot
+%     problem - Researchers at UT have robotic systems that are in need of advanced robotic techniques
+%     solution - a addon that is compatible with existing robotic systems to give acces to advance robotis techniques such as slam and AI
+%     project descition
+%     goals and mission
+% chapter background
+% rro - explain RELbot
+%     explain SLAM? (must be brief)
+% chapter analyses
+% rro - talk about:
+%     constraints
+%     stakeholders
+%     system context
+%     - move use cases to appendix
+%     Requirements
+% chapter design
+% rro - hardware components
+%         - which sensors, jetson and 2dof setup
+%     - why a lite version
+%     - communication
+%         - wifi
+%         - ethernet
+%         - usb
+%         - serial (spi/i2c/uart)
+%     - software architecture
+%         - Modular
+%         - component based
+%         - Host swappable
+%         - Pos correction and estimation
+%         - soft realtime loop
+%     - which applications to add
+%         - SLAM
+%         - Vision AI
+%         - autonomous navigation
+
+%         where to put the Design structure matrix 
+% chapter Tests and results
+% rro
+%     heuristics (jetson and Lite)
+%         ros topic speed
+%         communicaiton to host and back
+%             ping pong in ros2
+%             end to end latency
+%             jitter
+%         processor load, normal, mapping mode, ducky mode
+%         current load, normal mapping ducky
+%         round trip time but of what
+%             sensor to cmd_vel
+%             changing QoS
+%             Find bottle neck    
+%             Jitter
+%     Performance of autonomous navigation
+%         test of between gournd truth and odometry
+%             check with scout bein placed on relbot and youbot and maybe ido
+%             talk about difference in results
+%                 explain how other hosts create different paths
+%     Modularity
+%         explain the modularity score that has been achieved
+%         reference to manuals and the final score of the DSM
+%         reference back to stakeholders
+
+% chapter Conclusion
+% rro - talk about how this scout add can help with making any ros robot autonmous and can be implemented super modular in education as well
+
+% chapter recomendation
+% rro - extention of ethernet communcaiton (now custom bridge)
+%     - test with different algorithms
+
+
+
+    \chapter{Summary}
+\rro{Explain briefly the project, its goal, the innovation introduced, and the key results obtained.}
+
+\chapter{Preface}
+\rro{Not decided yet; placeholder for future preface content.}
+
+\chapter{Acronyms}
+\rro{Make a comprehensive list of all abbreviations used throughout the report.}
+
+\chapter{List of Figures}
+\rro{Decide on placement. Should this chapter be here (after Acronyms) or at the end of the document?}
+
+\chapter{Table of Contents}
+\rro{Automatically generated; ensure it captures all chapters and sections correctly.}
+\tableofcontents
+
+\chapter{Introduction}
+\rro{Explain the core of the project.}
+\rroi{Problem: No educational platform for ASAI-related courses compatible with the current RELbot setup.}
+\rroi{Problem: Researchers at University of Twente have robotic systems requiring advanced robotic techniques.}
+\rroi{Solution: Develop an add-on compatible with existing robotic systems to provide access to advanced robotics techniques such as SLAM and AI.}
+\rroi{Project description: Detailed description of the add-on and integration approach.}
+\rroi{Goals and mission: Outline the primary objectives and mission statement of the project.}
+
+\chapter{Background}
+\rro{Explain the RELbot platform briefly: its history and functionalities.}
+\rro{Brief explanation of SLAM (Simultaneous Localization and Mapping); keep it concise.}
+
+\chapter{Analysis}
+\rro{Discuss the main constraints impacting the project (technical, environmental, resources).}
+\rro{Identify stakeholders: end-users, researchers, and educators.}
+\rro{Explain system context and interactions with external entities.}
+\rro{Move detailed use cases to Appendix~\ref{chap:appendix_usecases}.}
+\rro{Requirements}
+
+\chapter{Design}
+\rro{Detail hardware components.}
+\rroi{Which sensors are used: RealSense D435i, Salmtec A2M12 RPLIDAR, 2DOF servo setup, Jetson Orin Nano.}
+\rroi{Explain the choice and motivation for a lightweight (“lite”) version of the system.}
+\rro{Describe communication interfaces:}
+\rroi{WiFi}
+\rroi{Ethernet}
+\rroi{USB}
+\rroi{Serial protocols (SPI, I2C, UART)}
+\rro{Outline software architecture:}
+\rroi{Modular design approach}
+\rroi{Component-based organization}
+\rroi{Host swappable system for flexibility}
+\rroi{Position correction and estimation methods}
+\rroi{Soft real-time loop implementation}
+\rro{Specify the applications integrated:}
+\rroi{SLAM}
+\rroi{Vision AI}
+\rroi{Autonomous navigation}
+\rrot{Decision point: Where to place the Design Structure Matrix (DSM) — consider placing here or in an appendix depending on length.}
+
+\chapter{Tests and Results}
+\rro{Heuristics evaluation for Jetson Orin Nano and Lite version:}
+\rroi{Measure ROS topic speed and throughput.}
+\rroi{Test communication to host and back:}
+\rroii{Ping-pong tests in ROS2}
+\rroii{End-to-end latency measurements}
+\rroii{Jitter analysis}
+\rroi{Processor load measurements: normal operation, mapping mode, ducky mode.}
+\rroi{Current consumption analysis in the above modes.}
+\rroi{Round trip time measurements: Specify tested data flows, e.g., sensor to cmd\_vel.}
+\rroii{Effect of changing QoS on communication performance.}
+\rroii{Identify and analyze bottlenecks.}
+\rroii{Quantify jitter and its impact.}
+\rro{Performance evaluation of autonomous navigation:}
+\rroi{Compare ground truth data against odometry results.}
+\rroi{Test performed with Scout placed on RELbot, YouBot, and optionally IDO.}
+\rroi{Discuss differences in navigation results between different host platforms.}
+\rro{Modularity analysis:}
+\rroi{Explain the modularity score achieved for the system.}
+\rroi{Reference user manuals and final Design Structure Matrix (DSM) score.}
+\rroi{Link results back to stakeholder requirements and expectations.}
+
+\chapter{Conclusion}
+\rro{Discuss how the Scout add-on facilitates making any ROS robot autonomous.}
+\rro{Explain benefits of modular implementation for educational use.}
+
+\chapter{Recommendations}
+\rro{Suggest extensions to Ethernet communication currently implemented via a custom bridge.}
+\rro{Recommend testing the system with different algorithms (SLAM, vision, navigation, etc.).}
+\rro{Outline potential future improvements and research directions.}
+
+% Appendices (optional)
+\appendix
+\chapter{Use Cases}
+\label{chap:appendix_usecases}
+\rro{Detailed use cases moved here from Analysis chapter to keep main report concise.}
+
+\chapter{Manual}
+\label{chap:appendix_manual}
+\rro{a full manual on how to install the scout addon and how to use it.}
+
+\chapter{Ros2 data (rqt)}
+\label{chap:appendix_manual}
+\rro{node graphs and tf trees}
+    

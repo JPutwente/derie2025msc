@@ -1,0 +1,96 @@
+%% Report of <your name>
+
+% Using the 2024 RaM template: only one cls file, BibLaTex, and a my-settings.tex file
+
+% See the manual for explanation on use and some LaTeX tips.
+
+% Use one of these two lines for the final version of your report
+%\documentclass[final,UKenglish]{ram-report}
+% Final version, chapters not neceresarily starting on a right-hand side page
+%\documentclass[final,UKenglish,openany]{ram-report}
+
+% Use this line for the draft versions of your report, it enables rro/notes/line numbers/date in footer
+% Left out parameter "draft" to NOT ruin code boxes etc. Still with RRO items and figures etc.
+%\documentclass[lineno,UKenglish]{ram-report}
+% in draft, chapters not neceresarily starting on a right-hand side page
+\documentclass[lineno,UKenglish,openany]{ram-report}
+
+
+%===========================================================================================================
+% Own settings specific for your report, including hyphenations. 
+%   At start, this file is empty; However, it does provide an skeleton
+\input{my-settings}
+\input{my-acronyms}
+%----------------------------------------------------------------------------------------------------------
+
+% Title and Author
+\settitle{Design and Development of the RELbot Scout Add-on}
+\setauthor{Jan Pieter de Rie}
+
+
+% Library file, so the database with references, using BibLatex
+%   References according to BibTex rules can also be used.
+\addbibresource{bibliography.bib}
+
+
+%===========================================================================================================
+\begin{document}
+% Numbered roman style
+
+\makerro				% Build RichReportOutline.rro file
+
+\frontmatter
+
+% Use \maketitle or the available PDF when it is released (for student reports)
+\maketitle 
+
+% Enter the name of the formal RaM title page PDF between the brackets
+% ! This method disables the option of using EPS files in your report.
+% ! If EPS images are required, use LaTeX source instead of the PDF file
+%\includepdf{./path/to/title/page.pdf}
+\cleardoublepage
+
+\include{Summary}
+% Dutch summary is not obligatory, so not included
+%\include{Samenvatting}
+
+% Preface discouraged
+%\include{Preface}
+
+%In a two-sided printing style, it makes the next page a right-hand
+% (odd-numbered) page, producing a blank page if necessary.
+\cleardoublepage
+
+% Generate the table of contents pages (TOC)
+\tableofcontents
+
+
+%------------------------------------------------------------------------------------------------------------
+% The main part of the report 
+\mainmatter
+
+\include{derie2025msc/2-Mainmatter/ch1-Introduction}
+\include{derie2025msc/2-Mainmatter/ch2-Background}
+\include{derie2025msc/2-Mainmatter/ch3-Analysis}
+\include{derie2025msc/2-Mainmatter/ch4-Design}
+% \include{derie2025msc/2-Mainmatter/ch5-Results}
+% \include{derie2025msc/2-Mainmatter/ch6-Conclusion}
+% \include{derie2025msc/2-Mainmatter/ch7-Recommendations}
+
+
+% Appendices start here
+\appendix
+% let file name be a descriptive name, and start with app-
+% \include{app-SomeDetails}
+
+
+%------------------------------------------------------------------------------------------------------------
+\backmatter
+
+% References list is always the last part of a report.
+
+\fancyhead[LO]{References}                              % Generate header text bibliography 
+\label{ch:bib}                                          % label to refer to
+\printbibliography[heading=bibintoc,title={References}] % produce the list of references
+
+\end{document}
